@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+desktop_sim/TOUCH
+desktop_sim/sim_allowlist.json
+.vscode/
