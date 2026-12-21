@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #15171c;
+  color: #e9eaee;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 18px; background: #1f222a; position: sticky; top: 0;
+}
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 12px; color: #aab0bd; font-weight: 600; }
+main { padding: 14px; max-width: 520px; margin: 0 auto; }
+.card { background: #22262f; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.row h2 { margin: 0; }
+
+.badge { font-size: .75rem; padding: 4px 10px; border-radius: 99px; background: #444; }
+.badge.ok { background: #1f6f43; }
+.badge.bad { background: #8a2b2b; }
+
+.pill { padding: 4px 14px; border-radius: 99px; font-weight: 700; background: #3a3f4b; }
+.pill.on { background: #f5c542; color: #222; box-shadow: 0 0 16px #f5c54288; }
+.pill.off { background: #3a3f4b; color: #ccc; }
+
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+button {
+  border: 0; border-radius: 12px; padding: 14px; font-size: 1rem; font-weight: 700;
+  background: #3b4252; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+button:active { transform: scale(.97); }
+button.on { background: #2e8b57; }
+button.off { background: #b03a3a; }
+
+.counter { font-size: 4rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.counter.bump { animation: bump .3s; }
+@keyframes bump { 50% { transform: scale(1.15); color: #f5c542; } }
+.hint { color: #8b92a1; font-size: .85rem; margin: 6px 0 10px; }
+
+table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid #333846; }
+td.mac { font-family: ui-monospace, monospace; }
+.yes { color: #5fd38d; font-weight: 700; }
+.no { color: #ff7b7b; font-weight: 700; }
+td button { padding: 4px 8px; font-size: .75rem; border-radius: 8px; margin-left: 6px; }
+
+form { display: flex; gap: 8px; margin-top: 12px; }
+input {
+  flex: 1; min-width: 0; padding: 12px; border-radius: 10px; border: 1px solid #3b4252;
+  background: #15171c; color: #fff; font-family: ui-monospace, monospace;
+}
+pre { white-space: pre-wrap; font-size: .8rem; color: #c9cdd6; margin: 10px 0 0; }
+footer { text-align: center; color: #666c79; font-size: .75rem; padding: 10px 0 24px; }

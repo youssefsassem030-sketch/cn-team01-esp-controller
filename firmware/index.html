@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP Controller</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>ESP Controller</h1>
+    <span id="conn" class="badge">connecting…</span>
+  </header>
+
+  <main>
+    <!-- LED switch -->
+    <section class="card">
+      <div class="row">
+        <h2>LED</h2>
+        <span id="led-state" class="pill">?</span>
+      </div>
+      <div class="buttons">
+        <button id="btn-on" class="on">Power ON</button>
+        <button id="btn-off" class="off">Power OFF</button>
+      </div>
+    </section>
+
+    <!-- Touch counter -->
+    <section class="card">
+      <h2>Touches</h2>
+      <div id="touches" class="counter">0</div>
+      <p class="hint">Touches of the wire on GPIO 4 since the board started.</p>
+    </section>
+
+    <!-- Connected devices (monitoring) -->
+    <section class="card">
+      <h2>Connected devices</h2>
+      <table>
+        <thead><tr><th>MAC</th><th>IP</th><th>Access</th></tr></thead>
+        <tbody id="clients"><tr><td colspan="3">loading…</td></tr></tbody>
+      </table>
+      <form id="allow-form">
+        <input id="allow-mac" placeholder="aa:bb:cc:dd:ee:ff" autocomplete="off">
+        <button type="submit">Allow MAC</button>
+      </form>
+    </section>
+
+    <!-- Performance measurement -->
+    <section class="card">
+      <h2>Latency test</h2>
+      <p class="hint">Sends GET /api/status 10 times and shows the round-trip times.</p>
+      <button id="btn-latency">Measure 10×</button>
+      <pre id="latency-out"></pre>
+    </section>
+  </main>
+
+  <footer>CSEN B403 · polling every <span id="poll-ms"></span> ms</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
