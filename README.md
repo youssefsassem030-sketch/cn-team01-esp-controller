@@ -157,38 +157,30 @@ allowed. HTTP is plain text, protected only by WPA2, and anyone who knows the Wi
 can read other clients' traffic.
 5. **IP-to-MAC mapping can be stale or spoofed.** A device that sets a static IP equal to an allowed
 phone's DHCP lease could, in some situations, be mistaken for it.
+## 6. Performance metrics
 
-## 6\. Performance metrics
+Measured on 22 December 2026.
 
-Measured on *date*, at least 10 measurements each. Fill in your own numbers.
-
-### 6.1 Latency — round-trip time of `GET /api/status`
+### 6.1 Latency: round-trip time of `GET /api/status`
 
 Measured with the dashboard's **Latency test** button (`performance.now()` around `fetch()`).
-Laptop cross-check: `tools/measure\_latency.py`.
 
-|Position|Run 1–10 (ms)|Average|Min|Max|
-|-|-|-|-|-|
-|Phone 1 m from ESP32|…|**66 ms**|51|106|
-|Phone at far end of room (\~… m)|…|**189 ms**|92|691|
-|Laptop (curl), 1 m|…|**… ms**|…|…|
+| Position | Average (ms) | Min (ms) | Max (ms) |
+| --- | --- | --- | --- |
+| Phone 1 m from ESP32 | 66 | 51 | 106 |
+| Phone at far end of room | 189 | 92 | 691 |
 
-Comparison: *e.g. "Far end was X ms slower on average and had higher variance. A weaker signal
-means lower data rates and more retransmissions at the link layer."*
+Comparison: at the far end of the room the average latency was 123 ms higher and varied much more. A likely reason is the weaker signal, which causes lower data rates and more retransmissions.
 
-### 6.2 Touch delay — from touching the wire to the counter changing on the phone
+### 6.2 Touch delay: from touching the wire to the counter changing on the phone
 
-We filmed the wire and the phone screen together in slow motion at 240 fps
+We filmed the wire and the phone screen together in slow motion at 240 fps (1 frame = 4.17 ms) and counted the frames from the finger touching the wire until the counter on the phone changed.
 
-(1 frame = 4.17 ms) and counted the frames from the finger touching the wire
+| Touch | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Average |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Delay (ms) | 258 | 333 | 171 | 83 | 250 | 375 | 188 | 496 | 288 | 104 | 255 |
 
-until the counter on the phone changed. 10 touches were measured.
-
-|Touch|1|2|3|4|5|6|7|8|9|10|**Average**|
-|-|-|-|-|-|-|-|-|-|-|-|-|
-|Delay (ms)|258|333|171|83|250|375|188|496|288|104|**255**|
-
-Comparison with our polling interval: the ESP32 reads the touch pin every 100 ms and the dashboard polls GET /api/status every 500 ms, so we expected a delay between about 0 and 650 ms, with an average of about 300 ms. Our measured average of 255 ms and maximum of 496 ms fit this expectation. The values vary a lot because the delay depends on when the touch happens within the 500 ms polling cycle: a touch just before a poll appears almost immediately, a touchjust after a poll waits almost the full 500 ms. All touches appeared well
+The ESP32 reads the touch pin every 100 ms and the dashboard polls every 500 ms, so we expected a delay
 
 within the 2-second requirement. A shorter polling interval would reduce the
 
