@@ -44,7 +44,7 @@ version. Check it in the shell: `import os; os.uname()`.
 *View → Files*, select the files, right-click, *Upload to /*.
 Or: `mpremote cp -r firmware/. :`
 4. Press the **EN/RST** button. The serial console shows the access point and `listening on port 80`.
-5. On each phone, **turn off MAC randomization** for `CN-TeamNN`: iPhone → *Private Wi-Fi Address: Off*;
+5. On each phone, **turn off MAC randomization** for `CN-Team1`: iPhone → *Private Wi-Fi Address: Off*;
 Android → *Privacy: Use device MAC*. Join the network and open `http://192.168.4.1/`.
 You get the 403 page with your MAC on it.
 6. Add those MACs to `ALLOWED\_MACS` in `config.py`, upload `config.py` again and reset.
@@ -87,7 +87,7 @@ DENY 192.168.4.5 5e:01:9a:44:55:66 GET / 403
 
 * The ESP32 runs in **access-point mode** (`network.AP\_IF`). The station interface is turned off,
 so the board never needs university Wi-Fi or the internet.
-* SSID `CN-TeamNN`, `authmode=AUTH\_WPA2\_PSK`. WPA2-PSK runs a 4-way handshake that derives
+* SSID `CN-Team1`, `authmode=AUTH\_WPA2\_PSK`. WPA2-PSK runs a 4-way handshake that derives
 per-session keys from the password. Frames are AES-CCMP encrypted, so neighbours cannot read
 the traffic or join without the password.
 * The channel is fixed (6) so it is predictable. `max\_clients` is raised to 8, because the ESP-IDF
