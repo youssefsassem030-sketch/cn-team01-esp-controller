@@ -7,9 +7,9 @@ get **403 Forbidden**, with their own MAC address shown.
 
 |Member|Name|Main responsibility|
 |-|-|-|
-|1|*youssef sherif*|Network + transport layer (`wifi\_ap.py`, `http\_server.py`)|
-|2|*ahmed hassan*|Application layer + dashboard (`api.py`, `www/`)|
-|3|*name*|Access control, monitoring, hardware, metrics (`access\_control.py`, `hardware.py`, `tools/`)|
+| 1 | *youssef sherif* | Network, transport layer, hardware, metrics (`wifi_ap.py`, `http_server.py`, `hardware.py`, `tools/`) |
+| 2 | *ahmed hassan* | Application layer, dashboard, access control (`api.py`, `www/`, `access_control.py`) |
+
 
 \---
 
