@@ -1,4 +1,4 @@
-# ESP Controller — CSEN B403 Course Project (Team NN)
+# ESP Controller — CSEN B403 Course Project (Team 1)
 
 An ESP32 that runs its own WPA2 Wi-Fi network and its own web server. Registered phones open
 `http://192.168.4.1/` and get a dashboard with **Power ON / Power OFF** buttons for the built-in LED,
