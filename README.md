@@ -180,15 +180,10 @@ We filmed the wire and the phone screen together in slow motion at 240 fps (1 fr
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Delay (ms) | 258 | 333 | 171 | 83 | 250 | 375 | 188 | 496 | 288 | 104 | 255 |
 
-The ESP32 reads the touch pin every 100 ms and the dashboard polls every 500 ms, so we expected a delay
-
-within the 2-second requirement. A shorter polling interval would reduce the
-
-delay, but each phone would then send more requests to the ESP32.
+The ESP32 reads the touch pin every 100 ms and the dashboard polls every 500 ms, so we expected a delay between about 0 and 650 ms. Our average of 255 ms and maximum of 496 ms fit this. The delay varies because it depends on when the touch happens within the polling cycle. All touches appeared within the 2-second requirement. Faster polling would reduce the delay but send more requests to the ESP32.
 
 
 
-7\. Demo checklist (rehearse before the appointment)
 
 
 
